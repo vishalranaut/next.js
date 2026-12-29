@@ -41,4 +41,10 @@ describe('normalizedAssetPrefix', () => {
       'https://example.com'
     )
   })
+
+  it('preserves encoded path separators when normalizing a CDN URL twice', () => {
+    const prefix = normalizedAssetPrefix('https://cdn.example.com/a%2Fb///')
+    expect(prefix).toBe('https://cdn.example.com/a%2Fb')
+    expect(normalizedAssetPrefix(prefix)).toBe(prefix)
+  })
 })
